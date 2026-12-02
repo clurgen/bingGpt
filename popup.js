@@ -1,5 +1,14 @@
-const chatGptApiKey = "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";
-const bingSearchApiKey = "85587247401c4937a2ec73bed9ef8e25";
+// Les clés ne sont plus écrites dans le code : elles sont lues dans chrome.storage.local
+// (clés chatGptApiKey et bingSearchApiKey, à enregistrer depuis la console de l'extension).
+// Voir .env.example pour la liste des noms.
+let chatGptApiKey = "";
+let bingSearchApiKey = "";
+const clesPretes = chrome.storage.local
+  .get(["chatGptApiKey", "bingSearchApiKey"])
+  .then((cles) => {
+    chatGptApiKey = cles.chatGptApiKey || "";
+    bingSearchApiKey = cles.bingSearchApiKey || "";
+  });
 
 async function search(query) {
   const response = await fetch(
@@ -53,6 +62,7 @@ async function chatGpt(prompt) {
 }
 
 document.getElementById("sendMessage").onclick = async function () {
+  await clesPretes;
   const inputMessage = document.getElementById("inputMessage").value;
   const responseElement = document.getElementById("response");
 
